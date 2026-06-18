@@ -166,3 +166,21 @@
     @apply font-sans;
   }
 }
+
+@layer utilities {
+  .prose {
+    color: var(--foreground);
+    max-width: 65ch;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  .prose-neutral {
+    --tw-prose-body: var(--foreground);
+    --tw-prose-headings: var(--foreground);
+    --tw-prose-code: var(--foreground);
+    --tw-prose-pre-bg: var(--muted);
+  }
+  .prose.dark\:prose-invert {
+    color: var(--foreground);
+  }
+}

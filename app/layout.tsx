@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Next.js 스타터킷",
-  description: "Next.js 16 + TypeScript + Tailwind CSS + shadcn/ui 모던 웹 스타터킷",
+  title: "개발 블로그",
+  description: "Notion CMS를 활용한 개인 기술 블로그",
 };
 
 export default function RootLayout({

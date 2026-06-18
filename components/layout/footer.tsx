@@ -1,16 +1,20 @@
+import Link from "next/link"
+
 export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-border/40 py-6">
+    <footer className="border-t border-border/40 py-8 mt-auto">
       <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-        <p>© {year} Next.js Starter Kit. MIT License.</p>
+        <p>© {year} 개발 블로그. Powered by Notion CMS.</p>
         <div className="flex items-center gap-4">
-          <span>Next.js 16</span>
+          <Link href="/" className="hover:text-foreground transition-colors">
+            홈
+          </Link>
           <span>·</span>
-          <span>Tailwind CSS v4</span>
-          <span>·</span>
-          <span>shadcn/ui</span>
+          <Link href="/posts" className="hover:text-foreground transition-colors">
+            블로그
+          </Link>
         </div>
       </div>
     </footer>
