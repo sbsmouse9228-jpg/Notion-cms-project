@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation"
 import Link from "next/link"
-import { ArrowLeft, Calendar, Tag } from "lucide-react"
+import { ArrowLeft, Calendar, Clock, Tag } from "lucide-react"
 import type { Metadata } from "next"
 import { getPostDetail, getPosts } from "@/lib/notion"
+import { calcReadingTime } from "@/lib/utils"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
 import { Badge } from "@/components/ui/badge"
@@ -42,6 +43,7 @@ export default async function PostPage({ params }: Props) {
 
   if (!post) notFound()
 
+  const readingTime = calcReadingTime(post.markdown)
   const formattedDate = post.published
     ? new Date(post.published).toLocaleDateString("ko-KR", {
         year: "numeric",
@@ -83,6 +85,10 @@ export default async function PostPage({ params }: Props) {
                     {formattedDate}
                   </span>
                 )}
+                <span className="flex items-center gap-1.5">
+                  <Clock className="size-4" />
+                  {readingTime}분 읽기
+                </span>
                 {post.tags.length > 0 && (
                   <span className="flex items-center gap-1.5 flex-wrap">
                     <Tag className="size-4" />

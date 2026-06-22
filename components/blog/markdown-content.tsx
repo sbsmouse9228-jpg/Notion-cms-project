@@ -2,12 +2,18 @@
 
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
+import { useTheme } from "next-themes"
+import SyntaxHighlighter from "react-syntax-highlighter/dist/esm/prism"
+import { vscDarkPlus, vs } from "react-syntax-highlighter/dist/esm/styles/prism"
 
 type MarkdownContentProps = {
   content: string
 }
 
 export function MarkdownContent({ content }: MarkdownContentProps) {
+  const { resolvedTheme } = useTheme()
+  const codeStyle = resolvedTheme === "dark" ? vscDarkPlus : vs
+
   return (
     <div className="prose prose-neutral dark:prose-invert max-w-none">
       <ReactMarkdown
@@ -42,22 +48,26 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
               {children}
             </blockquote>
           ),
-          code: ({ className, children, ...props }) => {
-            const isBlock = className?.startsWith("language-")
+          code: ({ className, children }) => {
+            const language = className?.replace("language-", "") ?? ""
+            const isBlock = Boolean(className?.startsWith("language-"))
+
             if (isBlock) {
               return (
-                <div className="my-4 rounded-lg overflow-hidden">
-                  <pre className="bg-muted px-4 py-3 overflow-x-auto text-sm">
-                    <code className={className}>{children}</code>
-                  </pre>
-                </div>
+                <SyntaxHighlighter
+                  language={language || "text"}
+                  style={codeStyle}
+                  PreTag="div"
+                  className="my-4 rounded-lg text-sm overflow-x-auto"
+                  customStyle={{ borderRadius: "0.5rem", margin: "1rem 0" }}
+                >
+                  {String(children).replace(/\n$/, "")}
+                </SyntaxHighlighter>
               )
             }
+
             return (
-              <code
-                className="rounded bg-muted px-1.5 py-0.5 text-sm font-mono"
-                {...props}
-              >
+              <code className="rounded bg-muted px-1.5 py-0.5 text-sm font-mono">
                 {children}
               </code>
             )
